@@ -1,6 +1,6 @@
 # Memorix to IIIF Manifest Generator
 
-A handy tool for converting Memorix Media URLs into IIIF Presentation API v3 Manifests with integrated Tify viewer.
+This handy tool for converting Memorix Media URLs into a IIIF manifests was created because I wanted to have show a curated list of historic images of trams in the city of Gouda for the [Gouda Timemachine](https://www.goudatijdmachine.nl/omeka/s/data/page/transport). The Memorix system does support the IIIF Image API  and can also - with additional licensin - support the IIIF Presentation API. By leveraging the Memorix API and its IIIF Image API support, this tools generated a IIIF manifest. The resulting [IIIF manifest](https://www.goudatijdmachine.nl/omeka/files/iiif/tramwegen.json) can be viewed in for example the [IIIF viewer Glycerine](https://demo.viewer.glycerine.io/viewer?iiif-content=https://www.goudatijdmachine.nl/omeka/files/iiif/tramwegen.json). With [this tool](https://memorix-media-urls-to-iiif-manifest.vercel.app/) many more manifests can be generated.
 
 ## Features
 
@@ -207,6 +207,8 @@ export const DEFAULT_METADATA_FIELDS = [
 - **Endpoint**: `https://webservices.memorix.nl/mediabank/media/{descriptionUuid}?apiKey={apiKey}`
 - **Purpose**: Fetch metadata and asset information for each image
 
+**Note**: the Memorix API also has search functionality. But as the initial goal was to make a manifest of a curated list, which was made by hand using several searches, it was decided not to use the search, but provide an interface where the user just pastes URLs.
+
 ### IIIF Image API
 
 - **Endpoint**: `https://images.memorix.nl/{clientCode}/iiif/{mediaUuid}/info.json`
@@ -221,6 +223,8 @@ This application generates IIIF Presentation API v3 Manifests with:
 - **Canvas-level metadata**: Including clickable links to original sources
 - **Canvas-level homepage**: Direct links back to institutional viewers
 - **IIIF Image Service**: Full integration with IIIF Image API level 2
+
+**Note**: as not many Memorix implementations have the IIIF Presentation API enabled, but all have IIIF Image API support, it was decided not to make a IIIF Collection of manifest, but one IIIF manifest.
 
 ### Manifest Structure
 
@@ -254,6 +258,8 @@ This application generates IIIF Presentation API v3 Manifests with:
 
 All output conforms to the IIIF Presentation API 3.0 specification.
 
+**Note**: unfortunately, the logo isn't visible (yet) is most IIIF viewers.
+
 ## Features in Detail
 
 ### Canvas-Level Institutional Logos
@@ -279,11 +285,7 @@ Each canvas includes:
 - **Clickable Links**: "Beeldbank adres" metadata entry with URL to original source
 - **Homepage Property**: Standard IIIF link to institutional viewer
 
-## Browser Support
-
-- Modern browsers with ES2022+ support
-- LocalStorage required for caching functionality
-- Recommended: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+**Note**: unfortunately, the homepage isn't visible (yet) is most IIIF viewers, an additional metadata item with a HTML link was added to have a link visible in most IIIF viewers.
 
 ## Development
 
@@ -318,7 +320,7 @@ npm run lint:fix
 
 ## License
 
-MIT
+EPL2.0
 
 ## Contributing
 
@@ -334,7 +336,6 @@ For issues and questions, please use the GitHub Issues page.
 
 ## Acknowledgments
 
-- **IIIF Community**: For the IIIF Presentation API specification
-- **Tify**: For the excellent IIIF viewer
-- **Memorix**: For providing access to their API
-- **OpenArchieven**: For institutional logos
+- **[IIIF Community](https://iiif.io)**: For the IIIF Image API and IIIF Presentation API specification
+- **[Tify](https://tify.rocks/)**: For the excellent IIIF viewer
+
