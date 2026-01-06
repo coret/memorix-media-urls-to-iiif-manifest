@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorix Media to IIIF Manifest Generator</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="https://www.memorix.io/" target="_blank"><img src="/assets/memorix.svg" alt="Memorix Logo" class="logo logoleft"></a>
+      <a href="https://iiif.io" target="_blank"><img src="/assets/iiif.svg" alt="IIIF Logo" class="logo logoright"></a>
+      <h1>Memorix Media to IIIF Manifest Generator</h1>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <div id="url-input-container"></div>
+      </section>
+
+      <section class="manifest-actions-section">
+        <div id="manifest-actions-container"></div>
+      </section>
+
+      <section class="advanced-section">
+        <div id="advanced-section-container"></div>
+      </section>
+    </main>
+
+    <div id="tify-viewer-container"></div>
+
+    <footer>
+      <p>This tool is an <a href="https://github.com/coret/memorix-media-urls-to-iiif-manifest" target="_blank">open source project</a>, not affiliated with Vitec Memorix and the IIIF Consortium.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
